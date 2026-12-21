@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Suscríbete · Jivops</title>
-<script async src="https://js.stripe.com/v3/pricing-table.js"></script>
 <style>
   :root {
     --bg: #0b1120;
@@ -23,24 +22,19 @@
     min-height: 100vh;
     padding: 40px 16px;
   }
-  .header {
-    max-width: 900px;
-    margin: 0 auto 32px;
-    text-align: center;
-  }
+  .header { max-width: 900px; margin: 0 auto 32px; text-align: center; }
   .icon { font-size: 40px; margin-bottom: 12px; }
   h1 { font-size: 24px; margin: 0 0 8px; }
   p { color: var(--text-dim); line-height: 1.5; margin: 0 auto; max-width: 520px; }
-  .back {
-    display: block;
-    text-align: center;
-    margin-top: 28px;
-    color: var(--text-dim);
-    text-decoration: none;
-    font-size: 14px;
-  }
+  .back { display: block; text-align: center; margin-top: 28px; color: var(--text-dim); text-decoration: none; font-size: 14px; }
   .back:hover { color: var(--text); }
-  #table-container { max-width: 900px; margin: 0 auto; min-height: 200px; }
+  .plans { max-width: 420px; margin: 0 auto; display: grid; gap: 16px; }
+  .plan { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; text-align: center; }
+  .plan .name { font-size: 18px; font-weight: 600; }
+  .plan .price { font-size: 32px; font-weight: 700; margin: 8px 0; }
+  .plan .price span { font-size: 14px; color: var(--text-dim); font-weight: 400; }
+  .plan button { width: 100%; margin-top: 12px; padding: 12px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .plan button:hover { opacity: .9; }
   .loading { text-align: center; color: var(--text-dim); padding: 40px; }
 </style>
 </head>
@@ -48,10 +42,10 @@
   <div class="header">
     <div class="icon">🔒</div>
     <h1>Contenido avanzado</h1>
-    <p>Este curso forma parte del contenido avanzado de Jivops. Suscríbete para desbloquear los 34 cursos completos, con 30 lecciones y PDF cada uno.</p>
+    <p>Este curso forma parte del contenido avanzado de Jivops. Suscríbete para desbloquear más de 180 cursos completos, con 30 lecciones y PDF cada uno.</p>
   </div>
 
-  <div id="table-container">
+  <div id="plans-container">
     <div class="loading">Cargando planes…</div>
   </div>
 
@@ -70,18 +64,38 @@
           return res.json();
         })
         .then(function (user) {
-          var container = document.getElementById('table-container');
-          container.innerHTML =
-            '<stripe-pricing-table pricing-table-id="prctbl_1UAcEhF1X8P443Ck8ku13cSG" ' +
-            'publishable-key="pk_live_51U8PQtF1X8P443CkniVBOBGSlQtbMl9fDqOD5AGjdTmoaHG1MMmqlK03awaFBcxqNosig62wjfpwPzOKpZA8rz4900ou3rAioA" ' +
-            'client-reference-id="' + user.id + '" ' +
-            'customer-email="' + user.email + '">' +
-            '</stripe-pricing-table>';
+          document.getElementById('plans-container').innerHTML =
+            '<div class="plans">' +
+              '<div class="plan">' +
+                '<div class="name">Mensual</div>' +
+                '<div class="price">$4.99 <span>/mes</span></div>' +
+                '<button onclick="suscribir(\'mensual\')">Suscribirme</button>' +
+              '</div>' +
+              '<div class="plan">' +
+                '<div class="name">Anual</div>' +
+                '<div class="price">$49 <span>/año</span></div>' +
+                '<button onclick="suscribir(\'anual\')">Suscribirme</button>' +
+              '</div>' +
+            '</div>';
         })
         .catch(function () {
           localStorage.removeItem('jivops_token');
           window.location.href = 'login.html';
         });
+    }
+
+    function suscribir(plan) {
+      var token = localStorage.getItem('jivops_token');
+      fetch('https://api.jivops.com/create-checkout-session?plan=' + plan, {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + token }
+      })
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          if (data.url) { window.location.href = data.url; }
+          else { alert('No se pudo iniciar el pago. Inténtalo de nuevo.'); }
+        })
+        .catch(function () { alert('Error al conectar con el pago.'); });
     }
   </script>
 </body>
