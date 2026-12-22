@@ -23,7 +23,7 @@
   <h1>Mi cuenta</h1>
   <div class="dato"><span class="etiqueta">Email</span><span id="email">Cargando...</span></div>
   <div class="dato"><span class="etiqueta">Suscripción</span><span id="estado">...</span></div>
-  <button id="btnGestionar" style="display:none" onclick="gestionar()">Gestionar suscripción</button>
+  <button id="btnGestionar" style="display:none" onclick="cancelarSuscripcion()">Cancelar suscripción</button>
   <a id="btnSuscribir" class="btn" style="display:none" href="suscripcion.html">Suscribirme</a>
   <button class="secundario" onclick="cerrarSesion()">Cerrar sesión</button>
   <div id="msg"></div>
@@ -62,17 +62,21 @@ fetch(API_URL + "/me", { headers: { "Authorization": "Bearer " + token } })
     window.location.href = "login.html";
   });
 
-async function gestionar() {
+async function cancelarSuscripcion() {
+  if (!confirm("¿Seguro que quieres cancelar tu suscripción? Perderás el acceso al contenido avanzado.")) return;
   const msg = document.getElementById("msg");
+  msg.style.color = "#ff6b6b";
   msg.textContent = "";
   try {
-    const res = await fetch(API_URL + "/billing-portal", {
+    const res = await fetch(API_URL + "/cancel-subscription", {
       method: "POST",
       headers: { "Authorization": "Bearer " + token }
     });
     const data = await res.json();
-    if (!res.ok) { msg.textContent = data.detail || "No se pudo abrir el portal"; return; }
-    window.location.href = data.url;
+    if (!res.ok) { msg.textContent = data.detail || "No se pudo cancelar la suscripción"; return; }
+    msg.style.color = "#4ade80";
+    msg.textContent = "Suscripción cancelada.";
+    setTimeout(function () { window.location.reload(); }, 1200);
   } catch (e) {
     msg.textContent = "Error de conexión. Inténtalo de nuevo.";
   }
