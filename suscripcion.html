@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Suscríbete · Jivops</title>
+<title>Planes y precios · Jivops</title>
 <style>
   :root {
     --bg: #0b1120;
@@ -22,32 +22,85 @@
     min-height: 100vh;
     padding: 40px 16px;
   }
-  .header { max-width: 900px; margin: 0 auto 32px; text-align: center; }
+  .header { max-width: 760px; margin: 0 auto 28px; text-align: center; }
   .icon { font-size: 40px; margin-bottom: 12px; }
-  h1 { font-size: 24px; margin: 0 0 8px; }
-  p { color: var(--text-dim); line-height: 1.5; margin: 0 auto; max-width: 520px; }
-  .back { display: block; text-align: center; margin-top: 28px; color: var(--text-dim); text-decoration: none; font-size: 14px; }
-  .back:hover { color: var(--text); }
-  .plans { max-width: 420px; margin: 0 auto; display: grid; gap: 16px; }
+  h1 { font-size: 26px; margin: 0 0 10px; }
+  p { color: var(--text-dim); line-height: 1.55; margin: 0 auto; max-width: 560px; }
+  .incluye { max-width: 760px; margin: 0 auto 28px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+  .incluye h2 { font-size: 16px; margin: 0 0 12px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { background: #0d1526; border: 1px solid var(--border); color: var(--text-dim); font-size: 13px; padding: 6px 10px; border-radius: 8px; }
+  .plans { max-width: 760px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .plan { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; text-align: center; }
   .plan .name { font-size: 18px; font-weight: 600; }
   .plan .price { font-size: 32px; font-weight: 700; margin: 8px 0; }
   .plan .price span { font-size: 14px; color: var(--text-dim); font-weight: 400; }
-  .plan button { width: 100%; margin-top: 12px; padding: 12px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .plan ul { text-align: left; color: var(--text-dim); font-size: 13px; line-height: 1.7; padding-left: 18px; margin: 12px 0; }
+  .plan button { width: 100%; margin-top: 8px; padding: 12px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
   .plan button:hover { opacity: .9; }
-  .plan button:disabled { opacity: .5; cursor: default; }
-  .loading { text-align: center; color: var(--text-dim); padding: 40px; }
+  .comercio { max-width: 760px; margin: 32px auto 0; border-top: 1px solid var(--border); padding-top: 20px; color: var(--text-dim); font-size: 12px; line-height: 1.7; text-align: center; }
+  .comercio a { color: var(--accent); text-decoration: none; }
+  .back { display: block; text-align: center; margin-top: 20px; color: var(--text-dim); text-decoration: none; font-size: 14px; }
+  @media (max-width: 560px) { .plans { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
   <div class="header">
-    <div class="icon">🔒</div>
-    <h1>Contenido avanzado</h1>
-    <p>Este curso forma parte del contenido avanzado de Jivops. Suscríbete para desbloquear más de 180 cursos completos, con 30 lecciones y PDF cada uno.</p>
+    <div class="icon">🚀</div>
+    <h1>Formación DevOps, en español y con práctica real</h1>
+    <p>Jivops es una plataforma de cursos online de DevOps. Con tu suscripción desbloqueas más de 180 cursos completos, cada uno con 30 lecciones interactivas y un PDF resumen descargable.</p>
   </div>
 
-  <div id="plans-container">
-    <div class="loading">Cargando planes…</div>
+  <div class="incluye">
+    <h2>Qué incluye tu suscripción</h2>
+    <div class="tags">
+      <span class="tag">Kubernetes</span>
+      <span class="tag">Docker</span>
+      <span class="tag">Terraform</span>
+      <span class="tag">Ansible</span>
+      <span class="tag">AWS</span>
+      <span class="tag">Azure</span>
+      <span class="tag">Google Cloud</span>
+      <span class="tag">CI/CD</span>
+      <span class="tag">GitHub</span>
+      <span class="tag">OpenShift</span>
+      <span class="tag">Observabilidad</span>
+      <span class="tag">Seguridad</span>
+      <span class="tag">IA para DevOps</span>
+      <span class="tag">Preparación de certificaciones</span>
+    </div>
+  </div>
+
+  <div class="plans">
+    <div class="plan">
+      <div class="name">Mensual</div>
+      <div class="price">$4.99 <span>USD / mes</span></div>
+      <ul>
+        <li>Acceso a todos los cursos avanzados</li>
+        <li>Lecciones interactivas + PDF</li>
+        <li>Cancela cuando quieras</li>
+      </ul>
+      <button onclick="suscribir('mensual')">Suscribirme</button>
+    </div>
+    <div class="plan">
+      <div class="name">Anual</div>
+      <div class="price">$49 <span>USD / año</span></div>
+      <ul>
+        <li>Todo lo del plan mensual</li>
+        <li>Equivale a 2 meses gratis</li>
+        <li>Cancela cuando quieras</li>
+      </ul>
+      <button onclick="suscribir('anual')">Suscribirme</button>
+    </div>
+  </div>
+
+  <div class="comercio">
+    <p>
+      <strong>Jivops</strong> — plataforma de formación DevOps online.<br>
+      Titular: KUBEOPS E.I.R.L. · RUC 20615830721 · Contacto: <a href="mailto:jivops.dev@gmail.com">jivops.dev@gmail.com</a><br>
+      Pagos procesados de forma segura. Renovación automática; puedes cancelar en cualquier momento desde «Mi cuenta».<br>
+      <a href="terminos.html">Términos y Condiciones</a> · <a href="privacidad.html">Política de Privacidad</a>
+    </p>
   </div>
 
   <a class="back" href="index.html">← Volver al inicio</a>
@@ -58,51 +111,23 @@
     var selectedPlan = null;
     var culqiReady = false;
 
-    if (!authToken) {
-      window.location.href = 'login.html';
-    } else {
-      // 1) Cargar la clave pública de Culqi desde el backend
-      fetch('https://api.jivops.com/culqi-config')
-        .then(function (res) { return res.json(); })
-        .then(function (cfg) {
-          if (cfg.public_key && window.Culqi) {
-            Culqi.publicKey = cfg.public_key;
-            culqiReady = true;
-          }
-        })
-        .catch(function () {});
-
-      // 2) Verificar sesión y pintar los planes
-      fetch('https://api.jivops.com/me', {
-        headers: { 'Authorization': 'Bearer ' + authToken }
+    // La clave pública de Culqi se carga siempre (la página es pública)
+    fetch('https://api.jivops.com/culqi-config')
+      .then(function (res) { return res.json(); })
+      .then(function (cfg) {
+        if (cfg.public_key && window.Culqi) {
+          Culqi.publicKey = cfg.public_key;
+          culqiReady = true;
+        }
       })
-        .then(function (res) {
-          if (!res.ok) throw new Error('unauthorized');
-          return res.json();
-        })
-        .then(function (user) {
-          document.getElementById('plans-container').innerHTML =
-            '<div class="plans">' +
-              '<div class="plan">' +
-                '<div class="name">Mensual</div>' +
-                '<div class="price">$4.99 <span>/mes</span></div>' +
-                '<button onclick="suscribir(\'mensual\')">Suscribirme</button>' +
-              '</div>' +
-              '<div class="plan">' +
-                '<div class="name">Anual</div>' +
-                '<div class="price">$49 <span>/año</span></div>' +
-                '<button onclick="suscribir(\'anual\')">Suscribirme</button>' +
-              '</div>' +
-            '</div>';
-        })
-        .catch(function () {
-          localStorage.removeItem('jivops_token');
-          window.location.href = 'login.html';
-        });
-    }
+      .catch(function () {});
 
-    // 3) Abrir el checkout de Culqi para el plan elegido
     function suscribir(plan) {
+      // Si no hay sesión, mandamos a registro/login y luego vuelve aquí
+      if (!authToken) {
+        window.location.href = 'login.html?next=suscripcion.html';
+        return;
+      }
       if (!culqiReady || !window.Culqi || !Culqi.publicKey) {
         alert('El pago aún se está cargando, espera un segundo e inténtalo de nuevo.');
         return;
@@ -110,36 +135,22 @@
       selectedPlan = plan;
       var amount = plan === 'anual' ? 4900 : 499;
       var desc = plan === 'anual' ? 'Suscripcion anual a Jivops' : 'Suscripcion mensual a Jivops';
-      Culqi.settings({
-        title: 'Jivops',
-        currency: 'USD',
-        description: desc,
-        amount: amount
-      });
+      Culqi.settings({ title: 'Jivops', currency: 'USD', description: desc, amount: amount });
       Culqi.open();
     }
 
-    // 4) Callback de Culqi: recibe el token de la tarjeta
     window.culqi = function () {
       if (Culqi.token) {
         var culqiTokenId = Culqi.token.id;
         fetch('https://api.jivops.com/create-subscription', {
           method: 'POST',
-          headers: {
-            'Authorization': 'Bearer ' + authToken,
-            'Content-Type': 'application/json'
-          },
+          headers: { 'Authorization': 'Bearer ' + authToken, 'Content-Type': 'application/json' },
           body: JSON.stringify({ token: culqiTokenId, plan: selectedPlan })
         })
-          .then(function (res) {
-            return res.json().then(function (data) { return { ok: res.ok, data: data }; });
-          })
+          .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
           .then(function (r) {
-            if (r.ok && r.data.ok) {
-              window.location.href = 'index.html?suscrito=1';
-            } else {
-              alert('No se pudo completar la suscripción: ' + (r.data.detail || 'inténtalo de nuevo'));
-            }
+            if (r.ok && r.data.ok) { window.location.href = 'index.html?suscrito=1'; }
+            else { alert('No se pudo completar la suscripción: ' + (r.data.detail || 'inténtalo de nuevo')); }
           })
           .catch(function () { alert('Error al conectar con el pago.'); });
       } else if (Culqi.error) {
