@@ -97,66 +97,17 @@
   <div class="comercio">
     <p>
       <strong>Jivops</strong> — plataforma de formación DevOps online.<br>
-      Titular: KUBEOPS E.I.R.L. · RUC 20615830721 · Contacto: <a href="mailto:jivops.dev@gmail.com">jivops.dev@gmail.com</a><br>
-      Pagos procesados de forma segura. Renovación automática; puedes cancelar en cualquier momento desde «Mi cuenta».<br>
+      Contacto: <a href="mailto:jivops.dev@gmail.com">jivops.dev@gmail.com</a><br>
       <a href="terminos.html">Términos y Condiciones</a> · <a href="privacidad.html">Política de Privacidad</a>
     </p>
   </div>
 
   <a class="back" href="index.html">← Volver al inicio</a>
 
-  <script src="https://checkout.culqi.com/js/v4"></script>
   <script>
-    var authToken = localStorage.getItem('jivops_token');
-    var selectedPlan = null;
-    var culqiReady = false;
-
-    // La clave pública de Culqi se carga siempre (la página es pública)
-    fetch('https://api.jivops.com/culqi-config')
-      .then(function (res) { return res.json(); })
-      .then(function (cfg) {
-        if (cfg.public_key && window.Culqi) {
-          Culqi.publicKey = cfg.public_key;
-          culqiReady = true;
-        }
-      })
-      .catch(function () {});
-
     function suscribir(plan) {
-      // Si no hay sesión, mandamos a registro/login y luego vuelve aquí
-      if (!authToken) {
-        window.location.href = 'login.html?next=suscripcion.html';
-        return;
-      }
-      if (!culqiReady || !window.Culqi || !Culqi.publicKey) {
-        alert('El pago aún se está cargando, espera un segundo e inténtalo de nuevo.');
-        return;
-      }
-      selectedPlan = plan;
-      var amount = plan === 'anual' ? 4900 : 499;
-      var desc = plan === 'anual' ? 'Suscripcion anual a Jivops' : 'Suscripcion mensual a Jivops';
-      Culqi.settings({ title: 'Jivops', currency: 'USD', description: desc, amount: amount });
-      Culqi.open();
+      alert('Los pagos estarán disponibles muy pronto. Mientras tanto, escríbenos a jivops.dev@gmail.com y te avisamos en cuanto abran las suscripciones.');
     }
-
-    window.culqi = function () {
-      if (Culqi.token) {
-        var culqiTokenId = Culqi.token.id;
-        fetch('https://api.jivops.com/create-subscription', {
-          method: 'POST',
-          headers: { 'Authorization': 'Bearer ' + authToken, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ token: culqiTokenId, plan: selectedPlan })
-        })
-          .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
-          .then(function (r) {
-            if (r.ok && r.data.ok) { window.location.href = 'index.html?suscrito=1'; }
-            else { alert('No se pudo completar la suscripción: ' + (r.data.detail || 'inténtalo de nuevo')); }
-          })
-          .catch(function () { alert('Error al conectar con el pago.'); });
-      } else if (Culqi.error) {
-        alert(Culqi.error.user_message || 'Hubo un problema con el pago.');
-      }
-    };
   </script>
 </body>
 </html>
