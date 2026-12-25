@@ -106,7 +106,11 @@
 
   <script>
     function suscribir(plan) {
-     window.location.href = 'https://go.hotmart.com/S109182992J';
+         if (plan === 'anual') {
+      window.location.href = 'https://pay.hotmart.com/S109182992J?off=umh6t73u';
+    } else {
+      window.location.href = 'https://pay.hotmart.com/S109182992J';
+    }
     }
   </script>
 </body>
